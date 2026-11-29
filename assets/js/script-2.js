@@ -1,11 +1,6 @@
-const pages = ['about-page', 'projects-page', 'creative-page', 'experiences-page', 'music-page'];
+const pages = ['about-page', 'projects-page', 'experiences-page', 'music-page'];
 
 const tune = document.getElementById('tune');
-const musicLabel = document.getElementById('music-label');
-const jukeboxImg = document.getElementById('jukebox-img');
-const notesLayer = document.getElementById('notes-layer');
-const nowPlayingBar = document.getElementById('now-playing-bar');
-const nowPlayingText = document.getElementById('now-playing-text');
 
 const musicVolume = document.getElementById('music-volume');
 const soundVolume = document.getElementById('sound-volume');
@@ -13,8 +8,6 @@ const musicVolumeValue = document.getElementById('music-volume-value');
 const soundVolumeValue = document.getElementById('sound-volume-value');
 const musicSliderBox = document.getElementById('music-slider-box');
 const soundSliderBox = document.getElementById('sound-slider-box');
-
-if (tune) tune.loop = true;
 
 const ABOUT_RECORD_VOLUME_MULTIPLIER = 0.18;
 
@@ -26,11 +19,11 @@ function updateMinecraftSlider(input, valueText, box) {
 }
 
 function getMusicVolume() {
-  return musicVolume ? Number(musicVolume.value) / 100 : 0.8;
+  return musicVolume ? Number(musicVolume.value) / 100 : 0.35;
 }
 
 function getSoundVolume() {
-  return soundVolume ? Number(soundVolume.value) / 100 : 0.32;
+  return soundVolume ? Number(soundVolume.value) / 100 : 0.45;
 }
 
 function getSoundEffectGain(type) {
@@ -205,151 +198,23 @@ if (soundVolume) {
   applySoundVolume();
 }
 
-const tracks = {
-  song2: {
-    audio: 'music/jukebox-song-subwoofer-lullaby.mp3',
-    jukebox: 'images/jukebox-playing-subwoofer-lullaby.png',
-    title: 'Subwoofer Lullaby'
-  },
-  song3: {
-    audio: 'music/jukebox-song-moog-city.mp3',
-    jukebox: 'images/jukebox-playing-moog-city.png',
-    title: 'Moog City'
-  },
-  song4: {
-    audio: 'music/jukebox-song-wet-hands.mp3',
-    jukebox: 'images/jukebox-playing-wet-hands.png',
-    title: 'Wet Hands'
-  }
-};
-
-const noteImages = [
-  'images/jukebox-note-01.png', 'images/jukebox-note-02.png', 'images/jukebox-note-03.png', 'images/jukebox-note-04.png',
-  'images/jukebox-note-05.png', 'images/jukebox-note-06.png', 'images/jukebox-note-07.png', 'images/jukebox-note-08.png',
-  'images/jukebox-note-09.png', 'images/jukebox-note-10.png', 'images/jukebox-note-11.png', 'images/jukebox-note-12.png',
-  'images/jukebox-note-13.png', 'images/jukebox-note-14.png', 'images/jukebox-note-15.png', 'images/jukebox-note-16.png',
-  'images/jukebox-note-17.png', 'images/jukebox-note-18.png', 'images/jukebox-note-19.png', 'images/jukebox-note-20.png',
-  'images/jukebox-note-21.png', 'images/jukebox-note-22.png', 'images/jukebox-note-23.png', 'images/jukebox-note-24.png'
-];
-
-let currentSongKey = null;
-let noteTimer = null;
-
-function selectDisc(songKey) {
-  const track = tracks[songKey];
-  if (!track) return;
-
-  currentSongKey = songKey;
-  startNotes();
-
-  document.querySelectorAll('.disc-btn').forEach(button => {
-    button.classList.toggle('hidden-disc', button.dataset.song === songKey);
-  });
-
-  jukeboxImg.src = track.jukebox;
-
-  tune.loop = true;
-  tune.src = track.audio;
-  tune.currentTime = 0;
-  if (musicLabel) musicLabel.textContent = 'Click here!';
-
-  if (nowPlayingBar) {
-    nowPlayingText.textContent = 'Now Playing: ' + track.title;
-    nowPlayingBar.classList.add('is-playing');
-  }
-
-  tune.play()
-    .then(() => {
-      startNotes();
-    })
-    .catch(() => {});
-}
-
-function ejectDisc() {
-  currentSongKey = null;
-  tune.pause();
-  tune.removeAttribute('src');
-  tune.load();
-  jukeboxImg.src = 'images/jukebox-idle.png';
-  stopNotes();
-  document.querySelectorAll('.disc-btn').forEach(button => {
-    button.classList.remove('hidden-disc');
-  });
-  if (nowPlayingBar) {
-    nowPlayingBar.classList.remove('is-playing');
-    nowPlayingText.textContent = 'Select a disc to play';
+async function startBackgroundMusic() {
+  try {
+    await tune.play();
+    document.removeEventListener('click', startBackgroundMusic);
+    document.removeEventListener('keydown', startBackgroundMusic);
+  } catch {
+    // A browser may require a user interaction before playing audio.
   }
 }
+
+document.addEventListener('click', startBackgroundMusic);
+document.addEventListener('keydown', startBackgroundMusic);
+startBackgroundMusic();
 
 function openMusicPage() {
   showPage('music-page');
 }
-
-function createNote() {
-  if (!notesLayer || !currentSongKey) return;
-
-  const note = document.createElement('img');
-  note.className = 'floating-note';
-  note.src = noteImages[Math.floor(Math.random() * noteImages.length)];
-  note.alt = '';
-
-  note.style.left = (18 + Math.random() * 120) + 'px';
-  note.style.top = (40 + Math.random() * 72) + 'px';
-  note.style.setProperty('--note-drift', (Math.random() * 120 - 60) + 'px');
-  note.onerror = () => note.remove();
-  note.addEventListener('animationend', () => note.remove());
-
-  notesLayer.appendChild(note);
-}
-
-function burstNotes(count = 6) {
-  for (let i = 0; i < count; i++) {
-    window.setTimeout(createNote, i * 80);
-  }
-}
-
-function startNotes() {
-  if (!currentSongKey || !notesLayer) return;
-  if (noteTimer) return;
-
-  notesLayer.classList.add('notes-active');
-  burstNotes(10);
-
-  noteTimer = window.setInterval(() => {
-    if (!currentSongKey) {
-      stopNotes();
-      return;
-    }
-    burstNotes(4 + Math.floor(Math.random() * 3));
-  }, 420);
-}
-
-function stopNotes() {
-  if (noteTimer) {
-    window.clearInterval(noteTimer);
-    noteTimer = null;
-  }
-  if (notesLayer) {
-    notesLayer.classList.remove('notes-active');
-    notesLayer.querySelectorAll('.floating-note').forEach(note => note.remove());
-  }
-}
-
-tune.addEventListener('play', () => {
-  startNotes();
-});
-
-tune.addEventListener('pause', () => {
-  if (currentSongKey) startNotes();
-});
-
-tune.addEventListener('ended', () => {
-  if (currentSongKey) {
-    tune.currentTime = 0;
-    tune.play().catch(function () {});
-    startNotes();
-  }
-});
 
 function runSlideshows() {
   const slideshows = document.querySelectorAll('.slideshow');
@@ -373,31 +238,63 @@ function runSlideshows() {
 
 setInterval(runSlideshows, 2600);
 
-function showProjectCategory(categoryId, clickedTab) {
-  document.querySelectorAll('.project-category-panel').forEach(panel => {
-    panel.classList.toggle('active-project-category', panel.id === categoryId);
-  });
-
-  document.querySelectorAll('.project-category-tab').forEach(tab => {
-    tab.classList.toggle('active-tab', tab === clickedTab);
-  });
-}
-
-function showCreativeGallery(galleryId, clickedTab) {
-  document.querySelectorAll('.creative-category-panel').forEach(panel => {
-    panel.classList.toggle('active-creative-category', panel.id === galleryId);
-  });
-
-  document.querySelectorAll('.creative-category-switcher .project-category-tab').forEach(tab => {
-    tab.classList.toggle('active-tab', tab === clickedTab);
-  });
-}
-
 const aboutPage = document.getElementById('about-page');
+const bookStage = document.getElementById('aboutOpenStage');
+const bookLeaf = bookStage.querySelector('.book-leaf');
+const previousPages = document.getElementById('bookPrevious');
+const nextPages = document.getElementById('bookNext');
+const bookAnnouncement = document.getElementById('bookAnnouncement');
+
+let bookTurnRevision = 0;
+
+function setBookSpread(index, turning = false) {
+  const revision = ++bookTurnRevision;
+  const returning = turning && index === 0;
+  bookStage.classList.toggle('book-returning', returning);
+  bookStage.classList.toggle('book-turned', index === 1);
+  if (returning) {
+    const transitions = bookLeaf.getAnimations().filter(animation => animation.transitionProperty === 'transform');
+    Promise.allSettled(transitions.map(animation => animation.finished)).then(() => {
+      if (revision === bookTurnRevision) bookStage.classList.remove('book-returning');
+    });
+  }
+  previousPages.disabled = index === 0;
+  nextPages.disabled = index === 1;
+
+  for (const face of bookStage.querySelectorAll('[data-spread]')) {
+    face.inert = Number(face.dataset.spread) !== index;
+    face.setAttribute('aria-hidden', String(face.inert));
+  }
+
+  bookAnnouncement.textContent = index === 0 ? 'Pages 1 and 2 of 4' : 'Pages 3 and 4 of 4';
+}
+
+function turnBook(forward) {
+  setBookSpread(forward ? 1 : 0, true);
+  if (forward) {
+    aboutMiniAlbumAudio.pause();
+    aboutMiniAlbumPlayer.classList.add('is-paused');
+  }
+  (forward ? previousPages : nextPages).focus({ preventScroll: true });
+}
+
+previousPages.addEventListener('click', () => turnBook(false));
+nextPages.addEventListener('click', () => turnBook(true));
+
+aboutPage.addEventListener('keydown', event => {
+  if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+  const arrow = { ArrowRight: nextPages, ArrowLeft: previousPages }[event.key];
+  if (arrow && !arrow.disabled) {
+    event.preventDefault();
+    arrow.click();
+  }
+});
+
 const aboutBookTarget = document.getElementById('about-book-target');
 const aboutFeatherFrame = document.getElementById('about-feather-frame');
 const aboutFeatherCursor = document.getElementById('about-feather-cursor');
 const aboutBookScrambleText = document.getElementById('aboutBookScrambleText');
+const aboutBookHeading = aboutBookScrambleText?.innerHTML;
 const aboutOpenFeather = document.getElementById('aboutOpenFeather');
 const aboutTypingTitle = document.querySelector('#about-page .about-typing-title');
 
@@ -416,7 +313,7 @@ function clearAboutBookScrambleTimeout() {
 
 function showFinishedAboutHeading() {
   if (!aboutBookScrambleText) return;
-  aboutBookScrambleText.innerHTML = 'Hey, I\'m <span class="about-name-effect">[Name]</span>.';
+  aboutBookScrambleText.innerHTML = aboutBookHeading;
 }
 
 function waitForAboutAnimation(milliseconds) {
@@ -493,7 +390,7 @@ async function runAboutFeatherWriting() {
 
   clearAboutBookScrambleTimeout();
   const thisRun = ++aboutFeatherWritingRun;
-  const targetText = "Hey, I'm [Name].";
+  const targetText = aboutTypingTitle.getAttribute('aria-label');
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   aboutOpenFeather.getAnimations?.().forEach(animation => animation.cancel());
@@ -502,6 +399,7 @@ async function runAboutFeatherWriting() {
 
   if (reducedMotion) {
     showFinishedAboutHeading();
+    bookStage.classList.add('intro-revealed');
     return;
   }
 
@@ -556,6 +454,7 @@ async function runAboutFeatherWriting() {
       easing: 'ease-in-out'
     });
 
+    if (thisRun !== aboutFeatherWritingRun) return;
     aboutBookScrambleText.textContent = prefix;
     currentX = nextX;
     currentY = nextY;
@@ -566,7 +465,7 @@ async function runAboutFeatherWriting() {
   if (thisRun !== aboutFeatherWritingRun || !aboutPage?.classList.contains('about-book-open')) return;
 
   const settledX = currentX + 5;
-  const settledY = currentY - 2;
+  const settledY = currentY - 22;
   const settledTransform = `translate3d(${settledX}px, ${settledY}px, 0) scale(0.68)`;
 
   await animateAboutFeather([
@@ -582,6 +481,7 @@ async function runAboutFeatherWriting() {
   aboutOpenFeather.style.transform = settledTransform;
   aboutOpenFeather.classList.remove('is-writing');
   aboutOpenFeather.classList.add('is-finished');
+  bookStage.classList.add('intro-revealed');
 }
 
 function forceAboutFeatherHome() {
@@ -603,6 +503,7 @@ function runAboutBookScramble() {
 }
 
 function resetAboutBookHeading() {
+  bookStage.classList.remove('intro-revealed');
   clearAboutBookScrambleTimeout();
   aboutFeatherWritingRun += 1;
 
@@ -661,6 +562,7 @@ function finishAboutFeatherDrag(openBook, event) {
 function resetAboutInteraction() {
   if (!aboutPage) return;
 
+  setBookSpread(0);
   aboutPage.classList.add('about-book-open');
   aboutFeatherDragging = false;
   aboutFeatherPointerId = null;
@@ -712,10 +614,7 @@ function showPage(pageId) {
 
   if (pageId === 'about-page') {
     resetAboutInteraction();
-  }
-
-  if (pageId === 'experiences-page' && typeof window.mcTimelineRerender === 'function') {
-    requestAnimationFrame(window.mcTimelineRerender);
+    nextPages.focus({ preventScroll: true });
   }
 
   window.scrollTo(0, 0);
@@ -733,17 +632,6 @@ function goHome() {
 }
 
 const content = {
-  links: {
-    title: 'Links',
-    html: `
-      <span class="modal-label">CONNECT</span>
-      <ul>
-        <li><a href="https://github.com/YOUR-GITHUB-USERNAME" target="_blank" rel="noopener noreferrer">GitHub</a></li>
-        <li><a href="https://www.linkedin.com/in/YOUR-LINKEDIN-USERNAME" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
-        <li><a href="mailto:YOUR-EMAIL@gmail.com">Email</a></li>
-      </ul>
-    `
-  },
   contact: {
     title: '',
     html: `
@@ -752,15 +640,15 @@ const content = {
           <div class="contact-sign-question">Want to build something together?</div>
           <div class="contact-sign-subtext">Opportunities, collaborations, and creative projects</div>
           <div class="contact-sign-buttons">
-            <a class="contact-sign-btn" href="https://github.com/YOUR-GITHUB-USERNAME" target="_blank" rel="noopener noreferrer" aria-label="Open GitHub">
+            <a class="contact-sign-btn" href="https://www.github.com/Vedikgannoji/" target="_blank" rel="noopener noreferrer" aria-label="Open GitHub">
               <img src="images/icon-github.png" alt="GitHub">
             </a>
-            <a class="contact-sign-btn" href="https://www.linkedin.com/in/YOUR-LINKEDIN-USERNAME" target="_blank" rel="noopener noreferrer" aria-label="Open LinkedIn">
+            <a class="contact-sign-btn" href="https://www.linkedin.com/in/vedik-gannoji/" target="_blank" rel="noopener noreferrer" aria-label="Open LinkedIn">
               <img src="images/icon-linkedin.png" alt="LinkedIn">
             </a>
-            <a class="contact-sign-btn" href="mailto:YOUR-EMAIL@example.com" aria-label="Send an email">
+            <button class="contact-sign-btn" type="button" aria-label="Show email address" aria-haspopup="dialog" onclick="openEmailDialog()">
               <img src="images/icon-email.png" alt="Email">
-            </a>
+            </button>
           </div>
         </div>
       </div>
@@ -772,16 +660,39 @@ function openModal(key) {
   const modalBox = document.getElementById('modal-box');
   const closeButton = modalBox.querySelector('.close-btn');
   modalBox.classList.toggle('contact-modal', key === 'contact');
-  modalBox.classList.remove('experience-item-modal');
   document.getElementById('modal-title').style.display = '';
   document.getElementById('modal-title').textContent = content[key].title;
   document.getElementById('modal-body').innerHTML = content[key].html;
-  closeButton.style.display = key === 'contact' ? 'none' : '';
   document.getElementById('modal-overlay').classList.add('open');
+  closeButton.focus();
 }
 
 function closeModal() {
-  document.getElementById('modal-overlay').classList.remove('open');
+  const overlay = document.getElementById('modal-overlay');
+  if (!overlay.classList.contains('open')) return;
+  overlay.classList.remove('open');
+  goHome();
+  document.getElementById('contact-trigger').focus();
+}
+
+const emailDialog = document.getElementById('email-dialog');
+const emailAddress = document.getElementById('contact-email');
+const emailCopyStatus = document.getElementById('email-copy-status');
+
+function openEmailDialog() {
+  emailCopyStatus.textContent = '';
+  emailDialog.showModal();
+}
+
+async function copyContactEmail() {
+  try {
+    await navigator.clipboard.writeText(emailAddress.value);
+    emailCopyStatus.textContent = 'Email copied';
+  } catch {
+    emailAddress.focus();
+    emailAddress.select();
+    emailCopyStatus.textContent = 'Email selected for manual copying';
+  }
 }
 
 const aboutMiniAlbumPlayer = document.getElementById('aboutMiniAlbumPlayer');
@@ -830,4 +741,6 @@ function overlayClick(e) {
   if (e.target === document.getElementById('modal-overlay')) closeModal();
 }
 
-document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape' && !emailDialog.open) closeModal();
+});
