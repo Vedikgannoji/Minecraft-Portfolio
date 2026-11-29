@@ -1,6 +1,10 @@
 const pages = ['about-page', 'projects-page', 'experiences-page', 'music-page'];
 
 const tune = document.getElementById('tune');
+const aboutMiniAlbumAudio = document.getElementById('aboutMiniAlbumAudio');
+let backgroundGain = 1;
+let backgroundFadeFrame;
+let backgroundSuspended = false;
 
 const musicVolume = document.getElementById('music-volume');
 const soundVolume = document.getElementById('sound-volume');
@@ -19,7 +23,7 @@ function updateMinecraftSlider(input, valueText, box) {
 }
 
 function getMusicVolume() {
-  return musicVolume ? Number(musicVolume.value) / 100 : 0.35;
+  return musicVolume ? Number(musicVolume.value) / 100 : 0.20;
 }
 
 function getSoundVolume() {
@@ -34,10 +38,9 @@ function getSoundEffectGain(type) {
 function applyMusicVolume() {
   if (!musicVolume) return;
   const volume = getMusicVolume();
-  tune.volume = volume;
-  const aboutRecordAudio = document.getElementById('aboutMiniAlbumAudio');
-  if (aboutRecordAudio) {
-    aboutRecordAudio.volume = volume * ABOUT_RECORD_VOLUME_MULTIPLIER;
+  tune.volume = volume * backgroundGain;
+  if (aboutMiniAlbumAudio) {
+    aboutMiniAlbumAudio.volume = volume * ABOUT_RECORD_VOLUME_MULTIPLIER;
   }
   updateMinecraftSlider(musicVolume, musicVolumeValue, musicSliderBox);
 }
@@ -199,6 +202,7 @@ if (soundVolume) {
 }
 
 async function startBackgroundMusic() {
+  if (backgroundSuspended) return;
   try {
     await tune.play();
     document.removeEventListener('click', startBackgroundMusic);
@@ -208,6 +212,31 @@ async function startBackgroundMusic() {
   }
 }
 
+function fadeBackgroundMusic(suspend) {
+  if (backgroundSuspended === suspend) return;
+  backgroundSuspended = suspend;
+  cancelAnimationFrame(backgroundFadeFrame);
+  const from = backgroundGain;
+  const to = suspend ? 0 : 1;
+  const start = performance.now();
+
+  if (!suspend) startBackgroundMusic();
+
+  function update(now) {
+    const progress = Math.min(Math.max((now - start) / 450, 0), 1);
+    const eased = progress * progress * (3 - 2 * progress);
+    backgroundGain = from + (to - from) * eased;
+    tune.volume = getMusicVolume() * backgroundGain;
+    if (progress < 1) {
+      backgroundFadeFrame = requestAnimationFrame(update);
+    } else if (suspend) {
+      tune.pause();
+    }
+  }
+
+  backgroundFadeFrame = requestAnimationFrame(update);
+}
+
 document.addEventListener('click', startBackgroundMusic);
 document.addEventListener('keydown', startBackgroundMusic);
 startBackgroundMusic();
@@ -215,28 +244,6 @@ startBackgroundMusic();
 function openMusicPage() {
   showPage('music-page');
 }
-
-function runSlideshows() {
-  const slideshows = document.querySelectorAll('.slideshow');
-
-  slideshows.forEach(function(show) {
-    const slides = show.querySelectorAll('.slide');
-    if (!slides.length) return;
-
-    let currentIndex = 0;
-    slides.forEach(function(slide, index) {
-      if (slide.classList.contains('active-slide')) {
-        currentIndex = index;
-      }
-    });
-
-    slides[currentIndex].classList.remove('active-slide');
-    const nextIndex = (currentIndex + 1) % slides.length;
-    slides[nextIndex].classList.add('active-slide');
-  });
-}
-
-setInterval(runSlideshows, 2600);
 
 const aboutPage = document.getElementById('about-page');
 const bookStage = document.getElementById('aboutOpenStage');
@@ -272,8 +279,7 @@ function setBookSpread(index, turning = false) {
 function turnBook(forward) {
   setBookSpread(forward ? 1 : 0, true);
   if (forward) {
-    aboutMiniAlbumAudio.pause();
-    aboutMiniAlbumPlayer.classList.add('is-paused');
+    resetAboutRecord();
   }
   (forward ? previousPages : nextPages).focus({ preventScroll: true });
 }
@@ -608,6 +614,7 @@ window.addEventListener('pointercancel', event => {
 });
 
 function showPage(pageId) {
+  if (pageId !== 'about-page') resetAboutRecord();
   document.getElementById('home-screen').classList.add('hidden');
   pages.forEach(id => document.getElementById(id).classList.remove('active'));
   document.getElementById(pageId).classList.add('active');
@@ -621,6 +628,7 @@ function showPage(pageId) {
 }
 
 function goHome() {
+  resetAboutRecord();
   aboutFeatherWritingRun += 1;
   clearAboutBookScrambleTimeout();
   forceAboutFeatherHome();
@@ -696,38 +704,69 @@ async function copyContactEmail() {
 }
 
 const aboutMiniAlbumPlayer = document.getElementById('aboutMiniAlbumPlayer');
-const aboutMiniAlbumAudio = document.getElementById('aboutMiniAlbumAudio');
-if (aboutMiniAlbumPlayer && aboutMiniAlbumAudio) {
-  aboutMiniAlbumAudio.volume = getMusicVolume() * ABOUT_RECORD_VOLUME_MULTIPLIER;
-  aboutMiniAlbumPlayer.classList.add('is-paused');
+const recordArt = aboutMiniAlbumPlayer.querySelector('.jukebox-art');
+const recordSprite = recordArt.querySelector('.jukebox-record');
+const noteField = recordArt.querySelector('.jukebox-notes');
+const recordIntro = aboutPage.querySelector('.about-intro');
 
-  async function playAboutRecord() {
-    aboutMiniAlbumAudio.volume = getMusicVolume() * ABOUT_RECORD_VOLUME_MULTIPLIER;
-    try {
-      await aboutMiniAlbumAudio.play();
-      aboutMiniAlbumPlayer.classList.remove('is-paused');
-    } catch (error) {
-      console.error('Album audio could not play:', error);
-    }
-  }
-
-  function pauseAboutRecord() {
-    aboutMiniAlbumAudio.pause();
-    aboutMiniAlbumAudio.currentTime = 0;
-    aboutMiniAlbumPlayer.classList.add('is-paused');
-  }
-
-  aboutMiniAlbumPlayer.addEventListener('mouseenter', playAboutRecord);
-  aboutMiniAlbumPlayer.addEventListener('mouseleave', pauseAboutRecord);
-
-  aboutMiniAlbumPlayer.addEventListener('click', async function () {
-    if (aboutMiniAlbumAudio.paused) {
-      await playAboutRecord();
-    } else {
-      pauseAboutRecord();
-    }
-  });
+function resetAboutRecord(eject = false) {
+  aboutMiniAlbumPlayer.dataset.state = eject ? 'ejecting' : 'idle';
+  aboutMiniAlbumAudio.pause();
+  aboutMiniAlbumAudio.currentTime = 0;
+  aboutMiniAlbumAudio.muted = false;
+  aboutMiniAlbumPlayer.classList.remove('is-playing');
+  aboutMiniAlbumPlayer.setAttribute('aria-label', 'Insert disk and play music');
+  fadeBackgroundMusic(false);
 }
+
+function sizeAboutNotes() {
+  const art = recordArt.getBoundingClientRect();
+  if (!art.height) return;
+  const scale = art.height / recordArt.offsetHeight;
+  const clearance = noteField.getBoundingClientRect().bottom - recordIntro.getBoundingClientRect().bottom;
+  recordArt.style.setProperty('--note-space', Math.max(0, Math.min(144, clearance / scale - 12)) + 'px');
+}
+
+aboutMiniAlbumPlayer.addEventListener('click', () => {
+  const state = aboutMiniAlbumPlayer.dataset.state;
+  if (state === 'inserting' || state === 'ejecting') return;
+  if (state === 'loaded') {
+    resetAboutRecord(true);
+    return;
+  }
+
+  sizeAboutNotes();
+  aboutMiniAlbumPlayer.dataset.state = 'inserting';
+  fadeBackgroundMusic(true);
+  // Start silently during activation, then rewind and unmute on landing.
+  aboutMiniAlbumAudio.muted = true;
+  aboutMiniAlbumAudio.play().catch(error => {
+    if (error.name !== 'AbortError') resetAboutRecord(aboutMiniAlbumPlayer.dataset.state === 'loaded');
+  });
+});
+
+recordSprite.addEventListener('animationend', event => {
+  if (event.animationName === 'eject-jukebox-record' && aboutMiniAlbumPlayer.dataset.state === 'ejecting') {
+    aboutMiniAlbumPlayer.dataset.state = 'idle';
+    return;
+  }
+  if (event.animationName !== 'insert-jukebox-record' || aboutMiniAlbumPlayer.dataset.state !== 'inserting') return;
+  aboutMiniAlbumPlayer.dataset.state = 'loaded';
+  aboutMiniAlbumAudio.currentTime = 0;
+  aboutMiniAlbumAudio.muted = false;
+  sizeAboutNotes();
+  aboutMiniAlbumPlayer.classList.add('is-playing');
+  aboutMiniAlbumPlayer.setAttribute('aria-label', 'Stop music and eject disk');
+  aboutMiniAlbumAudio.play().catch(error => {
+    if (error.name !== 'AbortError') resetAboutRecord(true);
+  });
+});
+
+aboutMiniAlbumAudio.addEventListener('ended', () => {
+  if (aboutMiniAlbumPlayer.dataset.state === 'loaded') resetAboutRecord(true);
+});
+new ResizeObserver(sizeAboutNotes).observe(recordIntro);
+window.addEventListener('resize', sizeAboutNotes);
 
 document.querySelectorAll('.about-mini-album-player').forEach(function (interactiveArea) {
   ['pointerdown', 'pointerup', 'click', 'dblclick', 'contextmenu'].forEach(function (eventName) {
