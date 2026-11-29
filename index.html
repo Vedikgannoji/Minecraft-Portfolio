@@ -92,9 +92,17 @@
 </div>
 <div class="about-book-bottom-widgets">
 <div class="about-mini-album-wrap">
-<button aria-label="Play or pause the album audio" class="about-mini-album-player" id="aboutMiniAlbumPlayer" type="button">
-<img alt="Album cover" class="about-mini-album-cover" src="images/about-page-album-cover.png"/>
-<img alt="Spinning record" class="about-mini-album-disc" src="https://web.archive.org/web/20220514070535im_/https://cdn.discordapp.com/attachments/822589056256311328/890714753780031488/image0.png"/>
+<button aria-label="Insert disk and play music" class="about-mini-album-player" id="aboutMiniAlbumPlayer" type="button">
+<span class="jukebox-art" aria-hidden="true">
+<img alt="" draggable="false" class="jukebox-empty" src="images/about-page-album-cover.png"/>
+<img alt="" draggable="false" class="jukebox-loaded" src="images/about-page-album-cover-disk.png"/>
+<img alt="" draggable="false" class="jukebox-record" src="images/about-page-disk.png"/>
+<span class="jukebox-notes">
+<img alt="" src="images/jukebox-note-08.png"/>
+<img alt="" src="images/jukebox-note-17.png"/>
+<img alt="" src="images/jukebox-note-22.png"/>
+</span>
+</span>
 </button>
 </div>
 <audio id="aboutMiniAlbumAudio" preload="metadata">
@@ -102,7 +110,7 @@
 </audio>
 <div class="about-portfolio-inspiration">
 <h3>WANNA HEAR SOMETHING?</h3>
-<p>A little voice note from me. Hover on the disk to listen!</p>
+<p>A little voice note from me. Click the disk to listen!</p>
 </div>
 </div>
 </div>
@@ -157,30 +165,54 @@
 <h2 class="project-status-title">Featured Projects</h2>
 <div class="project-list">
 <article class="project-card project-layout-left">
-<div class="slideshow" data-show="placeholder-project-1">
-<div class="slide active-slide"><span class="slide-number">1 / 3</span><img alt="Placeholder project image 1" loading="lazy" src="https://placehold.co/900x600/8b8b8b/ffffff?text=Project+Image+1"/></div>
-<div class="slide"><span class="slide-number">2 / 3</span><img alt="Placeholder project image 2" loading="lazy" src="https://placehold.co/900x600/777777/ffffff?text=Project+Image+2"/></div>
-<div class="slide"><span class="slide-number">3 / 3</span><img alt="Placeholder project image 3" loading="lazy" src="https://placehold.co/900x600/666666/ffffff?text=Project+Image+3"/></div>
+<div class="project-preview">
+<img alt="Tuneio project preview" loading="lazy" src="images/projects/project1.png" onerror="this.hidden = true"/>
+<span class="project-preview-placeholder">Preview coming soon</span>
 </div>
-<div>
-<h3>Project Title Here</h3>
-<p>Input text here. Describe what the project does, who it is for, and what problem it solves.</p>
-<p>Add a second sentence or paragraph about your process, tools, features, or what you learned while building it.</p>
-<div class="project-links"><a class="project-link" href="#" target="_blank" rel="noopener noreferrer">Project Link</a></div>
-<div class="tech-row"><span class="tech-bubble">Skill 1</span><span class="tech-bubble">Skill 2</span><span class="tech-bubble">Tool 1</span></div>
+<div class="project-details">
+<h3>Tuneio</h3>
+<p>A terminal-first API monitoring tool that identifies caching opportunities and applies reviewed adaptive caching.</p>
+<div class="project-links"><a class="project-link" href="https://github.com/Vedikgannoji/tuneio.git" target="_blank" rel="noopener noreferrer">View on GitHub</a></div>
+<div class="tech-row"><span class="tech-bubble">Python</span><span class="tech-bubble">FastAPI</span><span class="tech-bubble">API Monitoring</span><span class="tech-bubble">Adaptive Caching</span></div>
 </div>
 </article>
 
 <article class="project-card project-layout-right">
-<div class="slideshow" data-show="placeholder-project-2">
-<div class="slide active-slide"><span class="slide-number">1 / 2</span><img alt="Placeholder project image 4" loading="lazy" src="https://placehold.co/900x600/999999/ffffff?text=Project+Image+4"/></div>
-<div class="slide"><span class="slide-number">2 / 2</span><img alt="Placeholder project image 5" loading="lazy" src="https://placehold.co/900x600/555555/ffffff?text=Project+Image+5"/></div>
+<div class="project-preview">
+<img alt="Traffic negotiation system preview" loading="lazy" src="images/projects/project2.png" onerror="this.hidden = true"/>
+<span class="project-preview-placeholder">Preview coming soon</span>
 </div>
-<div>
-<h3>Another Project Title</h3>
-<p>Input text here. Replace this with a clear explanation of your project, your role, and the final result.</p>
-<div class="project-links"><a class="project-link" href="#" target="_blank" rel="noopener noreferrer">Project Link</a></div>
-<div class="tech-row"><span class="tech-bubble">Skill 1</span><span class="tech-bubble">Skill 2</span><span class="tech-bubble">Tool 2</span></div>
+<div class="project-details">
+<h3>Multi-Agent Traffic Negotiation System</h3>
+<p>Autonomous vehicles negotiate right-of-way through decentralized V2V communication to coordinate traffic flow.</p>
+<div class="project-links"><a class="project-link" href="https://github.com/Vedikgannoji/multi-agent-traffic-negotiation-system.git" target="_blank" rel="noopener noreferrer">View on GitHub</a></div>
+<div class="tech-row"><span class="tech-bubble">Python</span><span class="tech-bubble">FastAPI</span><span class="tech-bubble">Multi-Agent Systems</span></div>
+</div>
+</article>
+
+<article class="project-card project-layout-left">
+<div class="project-preview">
+<img alt="Furniture e-commerce store preview" loading="lazy" src="images/projects/project3.png" onerror="this.hidden = true"/>
+<span class="project-preview-placeholder">Preview coming soon</span>
+</div>
+<div class="project-details">
+<h3>E-commerce Store</h3>
+<p>A full-stack furniture e-commerce platform with online payments, inventory management, and business analytics.</p>
+<div class="project-links"><a class="project-link" href="https://www.gmfurniture.in/" target="_blank" rel="noopener noreferrer">Visit Store</a></div>
+<div class="tech-row"><span class="tech-bubble">React</span><span class="tech-bubble">Next.js</span><span class="tech-bubble">Node.js</span><span class="tech-bubble">PostgreSQL</span></div>
+</div>
+</article>
+
+<article class="project-card project-layout-right">
+<div class="project-preview">
+<img alt="Credence project preview" loading="lazy" src="images/projects/project4.png" onerror="this.hidden = true"/>
+<span class="project-preview-placeholder">Preview coming soon</span>
+</div>
+<div class="project-details">
+<h3>Credence</h3>
+<p>An on-chain agent economy where AI agents discover, hire, verify, and pay each other with smart-contract-enforced spending limits.</p>
+<div class="project-links"><a class="project-link" href="https://github.com/Vedikgannoji/credence.git" target="_blank" rel="noopener noreferrer">View on GitHub</a></div>
+<div class="tech-row"><span class="tech-bubble">Solidity</span><span class="tech-bubble">Blockchain</span><span class="tech-bubble">Web3</span><span class="tech-bubble">Monad</span></div>
 </div>
 </article>
 </div>
@@ -193,17 +225,22 @@
 <div class="mc-btn-inner"></div>
 <span class="mc-btn-label">Back</span>
 </button>
-<div class="page-box creative-box">
+<div class="page-box experiences-box">
 <h1>Experiences</h1>
-<div class="creative-category-panel active-creative-category" id="visual-art-gallery">
-<div class="gallery">
-<figure class="gallery-item" data-caption="Input caption here"><img alt="Placeholder creative work 1" loading="lazy" src="https://placehold.co/600x600/b8b8b8/ffffff?text=Creative+Work+1"/></figure>
-<figure class="gallery-item" data-caption="Input caption here"><img alt="Placeholder creative work 2" loading="lazy" src="https://placehold.co/600x600/a0a0a0/ffffff?text=Creative+Work+2"/></figure>
-<figure class="gallery-item" data-caption="Input caption here"><img alt="Placeholder creative work 3" loading="lazy" src="https://placehold.co/600x600/888888/ffffff?text=Creative+Work+3"/></figure>
-<figure class="gallery-item" data-caption="Input caption here"><img alt="Placeholder creative work 4" loading="lazy" src="https://placehold.co/600x600/707070/ffffff?text=Creative+Work+4"/></figure>
-</div>
-</div>
-
+<ol class="experience-timeline">
+<li class="experience-entry experience-current">
+<p class="experience-dates"><time datetime="2025-08">Aug 2025</time> – Present</p>
+<h2>Technical Intern &amp; Mentor</h2>
+<p class="experience-organization">CIE, MLRIT</p>
+<p>Support 50+ student projects and mentor 400+ first-year students across 100+ teams. Organize technical events and workshops while leading code reviews and problem-solving sessions.</p>
+</li>
+<li class="experience-entry">
+<p class="experience-dates"><time datetime="2026-02">Feb 2026</time> – <time datetime="2026-07">Jul 2026</time></p>
+<h2>Software Development Engineer Intern</h2>
+<p class="experience-organization">GM Group</p>
+<p>Built AI-powered rendering and image-processing automation workflows, reducing manual processing time by 40%. Improved pipeline reliability and consistency through process optimization.</p>
+</li>
+</ol>
 </div>
 </section>
 <section class="page-screen" id="music-page">
@@ -214,11 +251,11 @@
 <div class="page-box music-page-box">
 <h1>Music</h1>
 <div aria-label="Music controls" class="minecraft-sliders">
-<div class="mc-slider-box" id="music-slider-box" style="--slider-fill: 35%;">
+<div class="mc-slider-box" id="music-slider-box" style="--slider-fill: 20%;">
 <div class="mc-slider-fill"></div>
 <div class="mc-slider-thumb"></div>
-<label for="music-volume">Music:&nbsp;<span id="music-volume-value">35</span>%</label>
-<input aria-label="Music volume" class="mc-range" id="music-volume" max="100" min="0" type="range" value="35"/>
+<label for="music-volume">Music:&nbsp;<span id="music-volume-value">20</span>%</label>
+<input aria-label="Music volume" class="mc-range" id="music-volume" max="100" min="0" type="range" value="20"/>
 </div>
 <div class="mc-slider-box" id="sound-slider-box" style="--slider-fill: 45%;">
 <div class="mc-slider-fill"></div>
