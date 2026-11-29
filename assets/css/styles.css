@@ -54,6 +54,14 @@ button, input, textarea, select {
   filter: brightness(0.82);
 }
 
+body:has(#projects-page.active) #bg {
+  background-image: url('../../images/projects-background.png');
+}
+
+body:has(#experiences-page.active) #bg {
+  background-image: url('../../images/experiences-background.png');
+}
+
 #container {
   position: relative;
   z-index: 10;
@@ -458,11 +466,11 @@ button, input, textarea, select {
   box-shadow: none;
 }
 
-.project-card:nth-child(even) .slideshow {
+.project-card:nth-child(even) .project-preview {
   order: 2;
 }
 
-.project-card:nth-child(even) > div:not(.slideshow) {
+.project-card:nth-child(even) .project-details {
   order: 1;
 }
 
@@ -506,58 +514,45 @@ button, input, textarea, select {
   text-shadow: 1px 1px 0 #000;
 }
 
-.slideshow {
-  position: relative;
+.project-preview {
+  display: grid;
+  place-items: center;
   overflow: hidden;
-  background: transparent;
-  min-height: 300px;
-  border: none;
-  box-shadow: none;
+  height: 330px;
+  background: #24211e;
+  border: 2px solid #65574c;
+  box-shadow: 4px 4px 0 #181411;
 }
 
-.slide {
+.project-preview img {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  object-fit: contain;
+}
+
+.project-preview-placeholder {
   display: none;
+  color: #ded1c1;
+  font-size: 12px;
 }
 
-.slide.active-slide {
+.project-preview:has(img[hidden]) .project-preview-placeholder {
   display: block;
 }
 
-.slide img {
-  width: 100%;
-  height: 330px;
-  object-fit: contain;
-  object-position: center;
-  background: transparent;
-  padding: 10px;
-  image-rendering: auto;
-}
-
-.slide-number {
-  position: absolute;
-  top: 10px;
-  left: 10px;
-  z-index: 2;
-  font-family: 'Minecraftia', monospace;
-  font-size: 11px;
-  color: #fff;
-  background: rgba(0, 0, 0, 0.62);
-  border: 2px solid rgba(255, 255, 255, 0.32);
-  padding: 5px 8px;
-  text-shadow: 1px 1px 0 #000;
-}
 
 @media (max-width: 850px) {
   .project-card {
     grid-template-columns: 1fr;
   }
 
-  .project-card:nth-child(even) .slideshow,
-  .project-card:nth-child(even) > div:not(.slideshow) {
+  .project-card:nth-child(even) .project-preview,
+  .project-card:nth-child(even) .project-details {
     order: initial;
   }
 
-  .slide img {
+  .project-preview {
     height: 260px;
   }
 }
@@ -2097,27 +2092,27 @@ body.dragging-about-feather #about-feather-cursor {
     }
 }
 
-.project-card.project-layout-left .slideshow {
+.project-card.project-layout-left .project-preview {
   order: 1;
 }
 
-.project-card.project-layout-left > div:not(.slideshow) {
+.project-card.project-layout-left .project-details {
   order: 2;
 }
 
-.project-card.project-layout-right .slideshow {
+.project-card.project-layout-right .project-preview {
   order: 2;
 }
 
-.project-card.project-layout-right > div:not(.slideshow) {
+.project-card.project-layout-right .project-details {
   order: 1;
 }
 
 @media (max-width: 850px) {
-  .project-card.project-layout-left .slideshow,
-  .project-card.project-layout-left > div:not(.slideshow),
-  .project-card.project-layout-right .slideshow,
-  .project-card.project-layout-right > div:not(.slideshow) {
+  .project-card.project-layout-left .project-preview,
+  .project-card.project-layout-left .project-details,
+  .project-card.project-layout-right .project-preview,
+  .project-card.project-layout-right .project-details {
     order: initial;
   }
 }
@@ -2143,23 +2138,23 @@ body.dragging-about-feather #about-feather-cursor {
   padding: 34px 0 44px;
 }
 
-#projects-page .project-card .slideshow,
-#projects-page .project-card > div:not(.slideshow) {
+#projects-page .project-card .project-preview,
+#projects-page .project-card .project-details {
   width: 100%;
   max-width: none;
 }
 
-#projects-page .project-card.project-layout-left .slideshow,
-#projects-page .project-card.project-layout-right > div:not(.slideshow) {
+#projects-page .project-card.project-layout-left .project-preview,
+#projects-page .project-card.project-layout-right .project-details {
   justify-self: start;
 }
 
-#projects-page .project-card.project-layout-left > div:not(.slideshow),
-#projects-page .project-card.project-layout-right .slideshow {
+#projects-page .project-card.project-layout-left .project-details,
+#projects-page .project-card.project-layout-right .project-preview {
   justify-self: end;
 }
 
-#projects-page .slide img {
+#projects-page .project-preview {
   width: 100%;
   height: clamp(350px, 31vw, 540px);
   padding: 0;
@@ -2177,7 +2172,7 @@ body.dragging-about-feather #about-feather-cursor {
     padding: 26px 0 34px;
   }
 
-  #projects-page .slide img {
+  #projects-page .project-preview {
     height: 280px;
   }
 }
@@ -2309,7 +2304,7 @@ textarea {
   column-gap: clamp(34px, 5vw, 92px);
 }
 
-#projects-page .slide img {
+#projects-page .project-preview {
   max-height: 620px;
 }
 
@@ -2345,7 +2340,7 @@ textarea {
     column-gap: clamp(28px, 4vw, 56px);
   }
 
-  #projects-page .slide img {
+  #projects-page .project-preview {
     height: clamp(310px, 31vw, 440px);
   }
 
@@ -2422,16 +2417,16 @@ textarea {
     padding: 24px 0 36px;
   }
 
-  #projects-page .project-card.project-layout-left .slideshow,
-  #projects-page .project-card.project-layout-left > div:not(.slideshow),
-  #projects-page .project-card.project-layout-right .slideshow,
-  #projects-page .project-card.project-layout-right > div:not(.slideshow) {
+  #projects-page .project-card.project-layout-left .project-preview,
+  #projects-page .project-card.project-layout-left .project-details,
+  #projects-page .project-card.project-layout-right .project-preview,
+  #projects-page .project-card.project-layout-right .project-details {
     order: initial;
     justify-self: stretch;
   }
 
-  #projects-page .slide img,
-  .slide img {
+  #projects-page .project-preview,
+  .project-preview {
     width: 100%;
     height: clamp(260px, 48vw, 410px);
   }
@@ -2786,14 +2781,14 @@ textarea {
     line-height: 1.35;
   }
 
-  #projects-page .slide img,
-  .slide img {
+  #projects-page .project-preview,
+  .project-preview {
     height: min(72vw, 290px);
     min-height: 210px;
     padding: 4px;
   }
 
-  .slideshow {
+  .project-preview {
     min-height: min(72vw, 290px);
   }
 
@@ -3372,13 +3367,13 @@ textarea {
   width: auto !important;
   min-height: 112px !important;
   margin-top: auto !important;
-  padding: 1.2% 0 0 !important;
+  padding: 1.2% 12px 23px 34px !important;
   display: flex !important;
   flex-direction: row !important;
-  align-items: flex-end !important;
-  gap: 18.4px !important;
+  align-items: center !important;
+  gap: 20px !important;
   overflow: visible !important;
-  contain: layout style paint !important;
+  contain: layout style !important;
 }
 
 .about-mini-album-wrap {
@@ -3411,8 +3406,8 @@ textarea {
   width: auto !important;
   flex: 1 1 auto !important;
   align-self: center !important;
-  margin-left: 30.7px !important;
-  padding: 4px 0 0 4px !important;
+  margin: 0 !important;
+  padding: 0 !important;
   border: 0 !important;
   background: transparent !important;
 }
@@ -3649,8 +3644,8 @@ a.mc-btn { text-decoration: none; }
 
 .about-mini-album-player {
   position: relative !important;
-  width: clamp(150px, 13vw, 200px) !important;
-  height: clamp(118px, 10.5vw, 164px) !important;
+  width: 154px !important;
+  height: 124px !important;
   overflow: visible !important;
 }
 
@@ -3722,6 +3717,154 @@ a.mc-btn { text-decoration: none; }
 
 .about-mini-album-cover {
   bottom: clamp(14px, 1.3vw, 22px) !important;
+}
+
+/* All sprite coordinates share the empty box's square canvas. */
+.jukebox-art {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 124px;
+  height: 124px;
+  pointer-events: none;
+}
+.jukebox-art img {
+  position: absolute;
+  display: block;
+  max-width: none;
+  image-rendering: pixelated;
+}
+.jukebox-empty { inset: 0; width: 100%; }
+.jukebox-loaded { left: -3.5%; bottom: -6%; width: 107%; visibility: hidden; }
+.jukebox-record { left: 89%; bottom: 23%; width: 34%; }
+[data-state="inserting"] .jukebox-record {
+  animation: insert-jukebox-record 560ms ease-in-out both;
+}
+[data-state="ejecting"] .jukebox-record {
+  animation: eject-jukebox-record 420ms ease-out both;
+}
+@keyframes insert-jukebox-record {
+  0% { transform: rotate(0); }
+  55% { left: 42%; bottom: 85%; transform: rotate(-68deg); }
+  100% { left: 34%; bottom: 64%; transform: rotate(-68deg) scale(.9); }
+}
+@keyframes eject-jukebox-record {
+  from { left: 34%; bottom: 64%; transform: rotate(-68deg) scale(.9); }
+  45% { left: 49%; bottom: 82%; transform: rotate(-48deg); }
+  to { transform: rotate(0); }
+}
+[data-state="loaded"] .jukebox-empty,
+[data-state="loaded"] .jukebox-record { visibility: hidden; }
+[data-state="loaded"] .jukebox-loaded { visibility: visible; }
+
+.jukebox-notes {
+  position: absolute;
+  bottom: 81%;
+  left: 12%;
+  width: 76%;
+  height: var(--note-space, 0px);
+  overflow: hidden;
+  filter: none;
+}
+.jukebox-notes img {
+  bottom: 0;
+  left: 44%;
+  width: 12px;
+  opacity: 0;
+}
+.jukebox-notes img:nth-child(2) { --drift: 13px; animation-delay: 1.25s !important; }
+.jukebox-notes img:nth-child(3) { --drift: -3px; animation-delay: 2.5s !important; }
+.is-playing .jukebox-notes img { animation: float-jukebox-note 3.75s ease-out infinite; }
+@keyframes float-jukebox-note {
+  0% { opacity: 0; }
+  8% { opacity: .9; }
+  42% { opacity: .55; }
+  65%, 100% { opacity: 0; transform: translate(var(--drift, -12px), calc(16px - var(--note-space))); }
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-state="inserting"] .jukebox-record,
+  [data-state="ejecting"] .jukebox-record { animation-duration: 1ms; }
+  .is-playing .jukebox-notes img { animation: none; }
+}
+
+#experiences-page .experiences-box {
+  max-width: 980px;
+  margin-inline: auto;
+}
+
+.experience-timeline {
+  --track: #756451;
+  position: relative;
+  display: grid;
+  gap: 26px;
+  padding-left: clamp(31px, 6vw, 64px);
+  list-style: none;
+}
+
+.experience-timeline::before {
+  content: '';
+  position: absolute;
+  inset: 28px auto 28px 9px;
+  width: 6px;
+  background: var(--track);
+  box-shadow: 2px 0 #322b24;
+}
+
+.experience-timeline .experience-entry {
+  position: relative;
+  margin: 0;
+  padding: clamp(16px, 3vw, 28px);
+  background: #25231f;
+  border: 2px solid #8a7660;
+  box-shadow: inset -3px -3px #302720, inset 3px 3px #4b4034, 5px 5px #181510;
+}
+
+.experience-entry::before {
+  content: '';
+  position: absolute;
+  left: calc(-1 * clamp(31px, 6vw, 64px) + 2px);
+  top: 25px;
+  width: 20px;
+  height: 20px;
+  background: #a58b68;
+  border: 3px solid #403226;
+  box-shadow: 2px 2px #181510;
+}
+
+.experience-current::before {
+  background: #9ac959;
+  border-color: #40582b;
+}
+
+.experience-entry h2 {
+  color: #fff9eb;
+  font-family: 'MinecraftTen', 'Minecraftia', monospace;
+  font-size: clamp(21px, 4vw, 34px);
+  line-height: 1.15;
+  margin-bottom: 8px;
+}
+
+.experience-entry p {
+  font-size: clamp(11px, 1.6vw, 14px);
+  line-height: 1.8;
+}
+
+.experience-entry .experience-dates {
+  margin-bottom: 8px;
+  color: #dcc59c;
+}
+
+.experience-current .experience-dates {
+  color: #bdde8e;
+}
+
+.experience-entry .experience-organization {
+  margin-bottom: 14px;
+  color: #f1d8b6;
+}
+
+.experience-entry p:last-child {
+  margin-bottom: 0;
 }
 
 .about-polaroid-caption {
@@ -3847,10 +3990,10 @@ img, video, canvas, svg {
     width: 100% !important;
   }
 
-  #projects-page .project-card .slideshow,
-  #projects-page .project-card > div:not(.slideshow),
-  .project-card .slideshow,
-  .project-card > div:not(.slideshow) {
+  #projects-page .project-card .project-preview,
+  #projects-page .project-card .project-details,
+  .project-card .project-preview,
+  .project-card .project-details {
     grid-column: 1 !important;
   }
 
@@ -3887,4 +4030,44 @@ img, video, canvas, svg {
   .about-open-stage {
     box-shadow: inset 3px 3px 0 rgba(255,255,255,.28), inset -3px -3px 0 rgba(62,35,18,.38), 4px 5px 0 rgba(0,0,0,.55) !important;
   }
+}
+
+#projects-page .project-card h3 {
+  font-size: clamp(21px, 2.65vw, 34px);
+}
+
+#projects-page .project-card p {
+  font-size: clamp(12px, 1.5vw, 16px);
+}
+
+#projects-page .project-link {
+  min-height: 46px;
+  padding: 10px 16px;
+  font-size: clamp(11px, 1.25vw, 14px);
+}
+
+#projects-page .tech-bubble {
+  padding: 8px 12px;
+  font-size: clamp(10px, 1.15vw, 14px);
+}
+
+#projects-page,
+#experiences-page,
+html:has(#projects-page.active),
+html:has(#experiences-page.active),
+body:has(#projects-page.active),
+body:has(#experiences-page.active) {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+#projects-page::-webkit-scrollbar,
+#experiences-page::-webkit-scrollbar,
+html:has(#projects-page.active)::-webkit-scrollbar,
+html:has(#experiences-page.active)::-webkit-scrollbar,
+body:has(#projects-page.active)::-webkit-scrollbar,
+body:has(#experiences-page.active)::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
 }
