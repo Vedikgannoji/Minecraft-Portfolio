@@ -4,23 +4,37 @@
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>Minecraft Portfolio</title>
+<title>Vedik Gannoji</title>
 <link rel="icon" type="image/png" href="logo.png"/>
 <link rel="apple-touch-icon" href="logo.png"/>
 <link href="assets/css/styles.css" rel="stylesheet"/>
 </head>
 <body>
+<dialog id="startup-loader" aria-label="Loading Vedik Gannoji’s portfolio">
+<div class="startup-panel">
+  <div class="startup-logo" aria-hidden="true">
+    <div class="wordmark-main">minecraft</div>
+    <div class="wordmark-edition">The Vedik Edition</div>
+  </div>
+  <div class="startup-spinner" aria-hidden="true"></div>
+  <div class="startup-track" role="progressbar" aria-label="Loading portfolio" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+    <div class="startup-fill"></div>
+  </div>
+  <div class="startup-percent" aria-hidden="true">0%</div>
+</div>
+</dialog>
+<script src="assets/js/startup-loader.js"></script>
 <div id="bg"></div>
 <button aria-label="Go to music page" id="music-player" onclick="openMusicPage()" type="button">
 <span aria-hidden="true" id="music-toggle">♪</span>
 </button>
-<audio id="tune" preload="auto"></audio>
+<audio id="tune" src="music/jukebox-song-wet-hands.mp3" preload="auto" loop></audio>
 <div id="home-screen">
 <div id="container">
 <div id="title-text">
-<div id="splash">Welcome to your portfolio!!</div>
-<div id="title-main">minecraft</div>
-<div id="title-sub">PORTFOLIO EDITION</div>
+<div id="splash">Welcome to my portfolio!</div>
+<div id="title-main" class="wordmark-main">minecraft</div>
+<div id="title-sub" class="wordmark-edition">The Vedik Edition</div>
 </div>
 <div id="menu">
 <button class="mc-btn" onclick="showPage('about-page')">
@@ -29,11 +43,7 @@
 </button>
 <button class="mc-btn" onclick="showPage('projects-page')">
 <div class="mc-btn-inner"></div>
-<span class="mc-btn-label">Coding Projects</span>
-</button>
-<button class="mc-btn" onclick="showPage('creative-page')">
-<div class="mc-btn-inner"></div>
-<span class="mc-btn-label">Creative Works</span>
+<span class="mc-btn-label">Projects</span>
 </button>
 <button class="mc-btn" onclick="showPage('experiences-page')">
 <div class="mc-btn-inner"></div>
@@ -45,14 +55,14 @@
 <div class="mc-btn-inner"></div>
 <span class="mc-btn-label">Resume</span>
 </a>
-<button class="mc-btn" onclick="openModal('contact')">
+<button class="mc-btn" id="contact-trigger" onclick="openModal('contact')">
 <div class="mc-btn-inner"></div>
 <span class="mc-btn-label">Contact Me</span>
 </button>
 </div>
 </div>
 <div aria-hidden="true" id="steve-companion">
-<div id="steve-username">madeby[Name]&lt;3</div>
+<div id="steve-username">Hello. I'm Vedik</div>
 <canvas id="steve-canvas"></canvas>
 </div>
 </div>
@@ -64,17 +74,21 @@
 <div class="page-box">
 <h1 class="about-page-title">About Me</h1>
 <div class="about-scale-shell" id="aboutScaleShell">
-<div aria-live="polite" class="about-open-stage" id="aboutOpenStage">
+<div class="about-open-stage" id="aboutOpenStage">
 <img alt="Open book" class="about-open-book-art" draggable="false" src="images/about-page-open-book-art.png"/>
-<div class="about-open-book-content">
+<div class="book-pages">
+<div class="book-base book-left" data-spread="0">
 <div class="about-open-book-copy">
 <div class="about-copy-main">
 <h2 class="about-book-title">
-<span aria-label="Hey, I'm [Name]." class="about-typing-title">
-<span aria-hidden="true" class="about-scramble-character" id="aboutBookScrambleText">Hey, I'm [Name].</span>
+<span aria-label="Hey, I'm Vedik." class="about-typing-title">
+<span aria-hidden="true" class="about-scramble-character" id="aboutBookScrambleText">Hey, I'm <span class="about-name-effect">Vedik</span>.</span>
 </span>
 </h2>
-<p>Input text.</p>
+<div class="about-intro">
+<p>A developer who loves turning ideas into things that actually work. I build software, experiment with AI, and enjoy solving problems one block at a time.</p>
+<p>I believe the best way to learn is to build, break things, fix them, and build again.</p>
+</div>
 </div>
 <div class="about-book-bottom-widgets">
 <div class="about-mini-album-wrap">
@@ -87,42 +101,47 @@
 <source src="music/about-page-background-music.mp3" type="audio/mpeg"/>
 </audio>
 <div class="about-portfolio-inspiration">
-<h3>Title Section</h3>
-<p>Input text here.</p>
+<h3>WANNA HEAR SOMETHING?</h3>
+<p>A little voice note from me. Hover on the disk to listen!</p>
 </div>
 </div>
 </div>
+</div>
+<div class="book-base book-right book-note" data-spread="1" inert aria-hidden="true">
+<h2>What I build</h2>
+<p>I build backend systems, REST APIs, and full-stack applications. I enjoy working with Python, designing efficient systems, and exploring AI-powered solutions.</p>
+<p>From developer tools to real-world products, I like taking ideas from concept to deployment.</p>
+</div>
+<div class="book-leaf">
+<div class="book-face book-front" data-spread="0">
 <div class="about-open-book-gif-wrap">
 <div class="about-open-book-media">
 <div class="about-minecraft-polaroid">
 <img alt="Sticker decoration" class="about-polaroid-stick" draggable="false" src="images/about-page-sticker-decoration.png">
 <img alt="Minecraft animation" class="about-open-book-gif" draggable="false" src="images/about-page-zombie-animation.gif">
-<p class="about-polaroid-caption">write your featured music note here</p>
-</div>
+<p class="about-polaroid-caption">FUN FACT: I'm a zombie<br/><strong>Brains &amp; Bytes.</strong></p>
 </div>
 </div>
 </div>
 <img alt="" class="about-book-flower" draggable="false" src="images/about-page-flower-decoration.png"/>
 <img alt="Pixel cat decoration" class="about-book-cat" draggable="false" src="images/about-page-cat-decoration.png"/>
+</div>
+<div class="book-face book-back book-note" data-spread="1" inert aria-hidden="true">
+<h2>Education</h2>
+<p>I'm pursuing a B.Tech in Computer Science and Engineering (Data Science) at MLR Institute of Technology, Hyderabad.</p>
+<p>Currently in my third year, with a CGPA of 8.7.</p>
+<p>Learning, experimenting, and turning classroom concepts into real-world projects.</p>
+</div>
+</div>
+</div>
 <div aria-hidden="true" class="about-open-feather" id="aboutOpenFeather">
 <img alt="" draggable="false" src="images/about-page-feather-decoration.png"/>
 </div>
-</div>
-</div>
-</div>
-</section>
-<section class="page-screen" id="experiences-page">
-<button class="mc-btn back-btn" onclick="goHome()">
-<div class="mc-btn-inner"></div>
-<span class="mc-btn-label">Back</span>
-</button>
-<div class="page-box experiences-box">
-<div class="about-experiences experiences-page-content">
-<div class="mc-timeline-wrap" id="mc-timeline-wrap">
-<div class="mc-timeline-viewport">
-<div class="mc-timeline" id="mc-timeline"></div>
-</div>
-</div>
+<nav class="book-navigation" aria-label="Book pages">
+<button type="button" class="book-arrow" id="bookPrevious" aria-label="Previous pages" disabled><span aria-hidden="true">&#9664;</span></button>
+<button type="button" class="book-arrow" id="bookNext" aria-label="Next pages"><span aria-hidden="true">&#9654;</span></button>
+</nav>
+<span class="book-announcement" id="bookAnnouncement" role="status"></span>
 </div>
 </div>
 </div>
@@ -134,11 +153,6 @@
 </button>
 <div class="page-box projects-box">
 <h1>Projects</h1>
-<div aria-label="Project category switcher" class="project-category-switcher">
-<button class="mc-btn project-category-tab active-tab" onclick="showProjectCategory('software-projects', this)" type="button"><div class="mc-btn-inner"></div><span class="mc-btn-label">Category 1</span></button>
-
-</div>
-
 <div class="project-category-panel active-project-category" id="software-projects">
 <h2 class="project-status-title">Featured Projects</h2>
 <div class="project-list">
@@ -174,15 +188,13 @@
 
 </div>
 </section>
-<section class="page-screen" id="creative-page">
+<section class="page-screen" id="experiences-page">
 <button class="mc-btn back-btn" onclick="goHome()">
 <div class="mc-btn-inner"></div>
 <span class="mc-btn-label">Back</span>
 </button>
 <div class="page-box creative-box">
-<h1>Creative Works</h1>
-<div aria-label="Creative work category switcher" class="project-category-switcher creative-category-switcher">
-<button class="mc-btn project-category-tab active-tab" onclick="showCreativeGallery('visual-art-gallery', this)" type="button"><div class="mc-btn-inner"></div><span class="mc-btn-label">Gallery 1</span></button></div>
+<h1>Experiences</h1>
 <div class="creative-category-panel active-creative-category" id="visual-art-gallery">
 <div class="gallery">
 <figure class="gallery-item" data-caption="Input caption here"><img alt="Placeholder creative work 1" loading="lazy" src="https://placehold.co/600x600/b8b8b8/ffffff?text=Creative+Work+1"/></figure>
@@ -202,54 +214,39 @@
 <div class="page-box music-page-box">
 <h1>Music</h1>
 <div aria-label="Music controls" class="minecraft-sliders">
-<div class="mc-slider-box" id="music-slider-box" style="--slider-fill: 80%;">
+<div class="mc-slider-box" id="music-slider-box" style="--slider-fill: 35%;">
 <div class="mc-slider-fill"></div>
 <div class="mc-slider-thumb"></div>
-<label for="music-volume">Music: <span id="music-volume-value">80</span>%</label>
-<input aria-label="Music volume" class="mc-range" id="music-volume" max="100" min="0" type="range" value="80"/>
+<label for="music-volume">Music:&nbsp;<span id="music-volume-value">35</span>%</label>
+<input aria-label="Music volume" class="mc-range" id="music-volume" max="100" min="0" type="range" value="35"/>
 </div>
 <div class="mc-slider-box" id="sound-slider-box" style="--slider-fill: 45%;">
 <div class="mc-slider-fill"></div>
 <div class="mc-slider-thumb"></div>
-<label for="sound-volume">Sound: <span id="sound-volume-value">45</span>%</label>
+<label for="sound-volume">Sound:&nbsp;<span id="sound-volume-value">45</span>%</label>
 <input aria-label="Sound volume" class="mc-range" id="sound-volume" max="100" min="0" type="range" value="45"/>
-</div>
-</div>
-<div class="music-stage">
-<div class="now-playing-bar" id="now-playing-bar">
-<span class="np-dot"></span>
-<span id="now-playing-text">Select a disc to play</span>
-</div>
-<div class="jukebox-left">
-<div id="jukebox-wrap">
-<div aria-hidden="true" id="notes-layer"></div>
-<img alt="Minecraft jukebox" id="jukebox-img" onclick="ejectDisc()" src="images/jukebox-idle.png"/>
-</div>
-</div>
-<div aria-label="Choose a music disc" class="discs-right">
-<button aria-label="Play Subwoofer Lullaby" class="disc-btn" data-song="song2" onclick="selectDisc('song2')" type="button">
-<img alt="Subwoofer Lullaby disc" src="images/jukebox-disc-subwoofer-lullaby.png"/>
-</button>
-<button aria-label="Play Moog City" class="disc-btn" data-song="song3" onclick="selectDisc('song3')" type="button">
-<img alt="Moog City disc" src="images/jukebox-disc-moog-city.png"/>
-</button>
-<button aria-label="Play Wet Hands" class="disc-btn" data-song="song4" onclick="selectDisc('song4')" type="button">
-<img alt="Wet Hands disc" src="images/jukebox-disc-wet-hands.png"/>
-</button>
 </div>
 </div>
 </div>
 </section>
-<div id="copyright">© 2026 [Name] [Last Name]</div>
-
 <div id="modal-overlay" onclick="overlayClick(event)">
-<div id="modal-box">
-<button class="close-btn" onclick="closeModal()">✕</button>
+<div id="modal-box" role="dialog" aria-modal="true" aria-label="Contact Me">
+<button class="close-btn" type="button" aria-label="Close Contact Me and return home" onclick="closeModal()">✕</button>
 <h2 id="modal-title"></h2>
 <div id="modal-body"></div>
 </div>
 </div>
-<script src="assets/js/script-1.js"></script>
+<dialog id="email-dialog" aria-labelledby="email-dialog-title">
+<h2 id="email-dialog-title">Email</h2>
+<input id="contact-email" aria-label="Email address" type="text" value="vedikgannoji5126@gmail.com" readonly/>
+<p id="email-copy-status" role="status"></p>
+<div class="email-dialog-actions">
+<form method="dialog">
+<button class="mc-btn" type="submit"><span class="mc-btn-inner"></span><span class="mc-btn-label">Back</span></button>
+</form>
+<button class="mc-btn" type="button" onclick="copyContactEmail()" autofocus><span class="mc-btn-inner"></span><span class="mc-btn-label">Copy</span></button>
+</div>
+</dialog>
 <script src="assets/js/script-2.js"></script>
 <script type="importmap">
 {
@@ -459,7 +456,6 @@ if (host && canvas) {
 }
 </script>
 
-<script src="assets/js/script-4.js"></script>
 <script src="assets/js/script-5.js"></script>
 
 </body>
