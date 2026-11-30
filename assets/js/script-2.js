@@ -1,4 +1,4 @@
-const pages = ['about-page', 'projects-page', 'experiences-page', 'music-page'];
+const pages = ['about-page', 'projects-page', 'experiences-page', 'marketplace-page', 'spawn-page', 'music-page'];
 
 const tune = document.getElementById('tune');
 const aboutMiniAlbumAudio = document.getElementById('aboutMiniAlbumAudio');
@@ -614,11 +614,20 @@ window.addEventListener('pointercancel', event => {
 });
 
 function showPage(pageId) {
+  const returningFromSpawn = document.getElementById('spawn-page').classList.contains('active');
   if (pageId !== 'about-page') resetAboutRecord();
   document.getElementById('home-screen').classList.add('hidden');
   pages.forEach(id => document.getElementById(id).classList.remove('active'));
   document.getElementById(pageId).classList.add('active');
 
+  if (pageId === 'marketplace-page') {
+    if (returningFromSpawn) {
+      document.getElementById('spawn-listing').focus();
+      return;
+    }
+    document.getElementById('market-title').focus({ preventScroll: true });
+  }
+  if (pageId === 'spawn-page') document.getElementById('spawn-title').focus({ preventScroll: true });
   if (pageId === 'about-page') {
     resetAboutInteraction();
     nextPages.focus({ preventScroll: true });
@@ -782,4 +791,54 @@ function overlayClick(e) {
 
 document.addEventListener('keydown', e => {
   if (e.key === 'Escape' && !emailDialog.open) closeModal();
+});
+
+const market = document.getElementById('marketplace-page');
+const stallButtons = market.querySelectorAll('[data-stall]');
+for (const button of stallButtons) {
+  button.addEventListener('click', () => {
+    for (const choice of stallButtons) {
+      const selected = choice === button;
+      choice.setAttribute('aria-pressed', String(selected));
+      document.getElementById(choice.dataset.stall).hidden = !selected;
+    }
+  });
+}
+
+const challenges = [
+  'Build a terminal aquarium where every passing test adds a fish.',
+  'Turn a Git commit history into a skyline, one tower per day.',
+  'Make a tiny traffic simulator with just three intersections and no traffic lights.',
+  'Turn API response times into a drum loop. What does a slow request sound like?',
+  'Build a pixel garden that grows a new leaf each time you finish a study session.'
+];
+let chestDeck = [];
+market.querySelector('#draw-challenge').addEventListener('click', event => {
+  if (!chestDeck.length) chestDeck = [...challenges];
+  const index = Math.floor(Math.random() * chestDeck.length);
+  market.querySelector('#market-challenge').textContent = chestDeck.splice(index, 1)[0];
+  event.currentTarget.textContent = 'Draw another challenge';
+});
+
+document.getElementById('spawn-copy-command').addEventListener('click', async event => {
+  const button = event.currentTarget;
+  const command = document.getElementById('spawn-install-command');
+  const status = document.getElementById('spawn-copy-status');
+  try {
+    await navigator.clipboard.writeText(command.textContent);
+    button.textContent = 'Copied!';
+    status.textContent = 'Install command copied.';
+    const check = document.createElement('span');
+    check.className = 'spawn-copy-check';
+    check.setAttribute('aria-hidden', 'true');
+    check.textContent = '\u2713';
+    status.append(check);
+  } catch {
+    const range = document.createRange();
+    range.selectNodeContents(command);
+    const selection = window.getSelection();
+    selection.removeAllRanges();
+    selection.addRange(range);
+    status.textContent = 'Command selected. Press Ctrl+C or Command+C to copy.';
+  }
 });

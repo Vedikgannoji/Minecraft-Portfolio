@@ -49,6 +49,9 @@
 <div class="mc-btn-inner"></div>
 <span class="mc-btn-label">Experiences</span>
 </button>
+<button class="mc-btn market-launch" onclick="showPage('marketplace-page')">
+<img src="images/market/gem.png" alt=""/><span class="mc-btn-label">Marketplace</span>
+</button>
 </div>
 <div id="bottom-row">
 <a class="mc-btn" href="resume.pdf" download="[Name]-[Last Name]-Resume.pdf">
@@ -66,6 +69,72 @@
 <canvas id="steve-canvas"></canvas>
 </div>
 </div>
+<section class="page-screen" id="marketplace-page" aria-labelledby="market-title">
+<button class="mc-btn back-btn" onclick="goHome()"><span class="mc-btn-inner"></span><span class="mc-btn-label">Back</span></button>
+<div class="market-shell">
+<header class="market-banner"><h1 id="market-title" tabindex="-1">Marketplace</h1></header>
+<nav class="market-nav" aria-label="Marketplace stalls">
+<button type="button" data-stall="community" aria-controls="community" aria-pressed="true"><img src="images/market/gem.png" alt=""/><span>Community builds</span></button>
+<button type="button" data-stall="quest-board" aria-controls="quest-board" aria-pressed="false"><img src="images/market/scroll.png" alt=""/><span>Quest board</span></button>
+<button type="button" data-stall="oddities" aria-controls="oddities" aria-pressed="false"><img src="images/market/crystal.png" alt=""/><span>Oddities</span></button>
+</nav>
+<section class="market-stall" id="community">
+<h2>Community builds</h2><p>Projects my friends build and projects I contribute to.</p>
+<article class="market-project-card">
+<button type="button" class="market-project-open" id="spawn-listing" onclick="showPage('spawn-page')">
+<img class="market-project-logo" src="images/market/spawn/spawn-logo.png" alt=""/>
+<span class="market-project-summary">
+<strong>Spawn</strong>
+<span class="market-author">By Abhiix0</span>
+<span>Spawn is an open-source, local-first developer toolkit built to simplify how you start, understand, and work with software projects.</span>
+<span class="market-project-action">View project <span aria-hidden="true">→</span></span>
+</span>
+</button>
+<div class="market-project-links">
+<a class="project-link" href="https://spawnio.pages.dev/" target="_blank" rel="noopener noreferrer">Visit website</a>
+</div>
+</article>
+<a class="project-link" href="mailto:vedikgannoji5126@gmail.com?subject=Community%20build%20submission&amp;body=Project%20name%3A%0ARepository%20or%20demo%3A%0ABuilt%20by%3A%0AWhat%20it%20does%3A">Suggest a project</a>
+</section>
+<section class="market-stall" id="quest-board" hidden>
+<h2>Quest board</h2><p>Looking for contributors? Send the repository, the task, and what a first contribution could look like.</p>
+<a class="project-link" href="mailto:vedikgannoji5126@gmail.com?subject=Contribution%20opportunity&amp;body=Repository%3A%0ATask%3A%0ASkills%20needed%3A%0AContact%3A">Share a contribution call</a>
+<a class="market-secondary" href="https://github.com/issues?q=is%3Aissue%20is%3Aopen%20user%3AVedikgannoji" target="_blank" rel="noopener noreferrer">Browse my open issues ↗</a>
+</section>
+<section class="market-stall" id="oddities" hidden>
+<h2>The oddities chest</h2><p>Draw a build challenge from the chest.</p>
+<button type="button" class="project-link" id="draw-challenge">Open chest</button>
+<p id="market-challenge" aria-live="polite"></p>
+</section>
+</div>
+</section>
+<section class="page-screen" id="spawn-page" aria-labelledby="spawn-title">
+<button class="mc-btn back-btn" type="button" aria-label="Back to Marketplace" onclick="showPage('marketplace-page')">
+<span class="mc-btn-inner"></span><span class="mc-btn-label">Back</span>
+</button>
+<div class="market-shell market-stall">
+<header class="market-project-header">
+<img class="market-project-logo" src="images/market/spawn/spawn-logo.png" alt=""/>
+<div>
+<h1 id="spawn-title" tabindex="-1">Spawn</h1>
+<a class="market-author" href="https://github.com/Abhiix0" target="_blank" rel="noopener noreferrer">By Abhiix0</a>
+</div>
+</header>
+<p>Spawn is an open-source, local-first developer toolkit built to simplify how you start, understand, and work with software projects.</p>
+<div class="market-project-links">
+<a class="project-link" href="https://spawnio.pages.dev/" target="_blank" rel="noopener noreferrer">Visit website</a>
+<a class="project-link" href="https://github.com/Abhiix0/Spawn.git" target="_blank" rel="noopener noreferrer">View on GitHub</a>
+</div>
+<h2>Install and try it</h2>
+<p>Install with Python 3.12 or newer.</p>
+<div class="market-command">
+<pre><code id="spawn-install-command">pip install spawnio</code></pre>
+<button class="project-link" id="spawn-copy-command" type="button" aria-label="Copy install command">Copy</button>
+</div>
+<span id="spawn-copy-status" role="status"></span>
+<p>Open a terminal in an existing repository. Use <code>spawn inspect</code> to see what it uses, <code>spawn onboard</code> to find where to start, or <code>spawn doctor</code> to check project health. For a new Python project, run <code>spawn create</code>.</p>
+</div>
+</section>
 <section class="page-screen" id="about-page">
 <button class="mc-btn back-btn" onclick="goHome()">
 <div class="mc-btn-inner"></div>

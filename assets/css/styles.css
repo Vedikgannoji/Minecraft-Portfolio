@@ -580,7 +580,7 @@ body:has(#experiences-page.active) #bg {
 
 .project-status-title {
   font-family: 'Minecraftia', monospace;
-  color: #FFFF55;
+  color: #fff59a;
   font-size: clamp(16px, 2.2vw, 24px);
   line-height: 1.5;
   margin: 4px 0 18px;
@@ -3845,22 +3845,24 @@ a.mc-btn { text-decoration: none; }
 }
 
 .experience-entry p {
-  font-size: clamp(11px, 1.6vw, 14px);
-  line-height: 1.8;
+  color: #f5f1ea;
+  font-size: clamp(13px, 1.6vw, 16px);
+  line-height: 1.85;
+  text-shadow: none;
 }
 
 .experience-entry .experience-dates {
   margin-bottom: 8px;
-  color: #dcc59c;
+  color: #f0d9b1;
 }
 
 .experience-current .experience-dates {
-  color: #bdde8e;
+  color: #cce9a4;
 }
 
 .experience-entry .experience-organization {
   margin-bottom: 14px;
-  color: #f1d8b6;
+  color: #f7dfbf;
 }
 
 .experience-entry p:last-child {
@@ -4032,12 +4034,23 @@ img, video, canvas, svg {
   }
 }
 
+#projects-page .project-details {
+  min-width: 0;
+  padding: clamp(16px, 2.4vw, 32px);
+  background: #1e1d1b;
+  border: 1px solid #534f49;
+}
+
 #projects-page .project-card h3 {
   font-size: clamp(21px, 2.65vw, 34px);
+  text-shadow: 2px 2px 0 #000;
 }
 
 #projects-page .project-card p {
-  font-size: clamp(12px, 1.5vw, 16px);
+  color: #f5f1ea;
+  font-size: clamp(13px, 1.5vw, 16px);
+  line-height: 1.85;
+  text-shadow: none;
 }
 
 #projects-page .project-link {
@@ -4048,11 +4061,18 @@ img, video, canvas, svg {
 
 #projects-page .tech-bubble {
   padding: 8px 12px;
-  font-size: clamp(10px, 1.15vw, 14px);
+  background: #35322e;
+  border-color: #777168;
+  font-size: clamp(11px, 1.15vw, 14px);
+  text-shadow: none;
 }
 
 #projects-page,
 #experiences-page,
+#marketplace-page,
+#spawn-page,
+html:has(:is(#marketplace-page, #spawn-page).active),
+body:has(:is(#marketplace-page, #spawn-page).active),
 html:has(#projects-page.active),
 html:has(#experiences-page.active),
 body:has(#projects-page.active),
@@ -4063,6 +4083,10 @@ body:has(#experiences-page.active) {
 
 #projects-page::-webkit-scrollbar,
 #experiences-page::-webkit-scrollbar,
+#marketplace-page::-webkit-scrollbar,
+#spawn-page::-webkit-scrollbar,
+html:has(:is(#marketplace-page, #spawn-page).active)::-webkit-scrollbar,
+body:has(:is(#marketplace-page, #spawn-page).active)::-webkit-scrollbar,
 html:has(#projects-page.active)::-webkit-scrollbar,
 html:has(#experiences-page.active)::-webkit-scrollbar,
 body:has(#projects-page.active)::-webkit-scrollbar,
@@ -4070,4 +4094,128 @@ body:has(#experiences-page.active)::-webkit-scrollbar {
   display: none;
   width: 0;
   height: 0;
+}
+
+#menu .market-launch {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  background: linear-gradient(#10232199, #102321ce), url('../../images/market/night-market.png') center 67% / cover;
+  border-color: #d5b56d;
+  image-rendering: pixelated;
+}
+#menu .market-launch .mc-btn-label {
+  position: static;
+  line-height: 1;
+}
+#menu .market-launch:hover { outline: 2px solid #ffe4a0; outline-offset: -4px; }
+.market-launch img, .market-nav img { width: 32px; height: auto; image-rendering: pixelated; }
+#marketplace-page, #spawn-page { width: min(1100px, 100%); margin-inline: auto; }
+#marketplace-page { width: 100%; }
+#marketplace-page .market-shell {
+  max-width: calc(1100px - 2 * clamp(18px, 2.4vw, 44px));
+  margin-inline: auto;
+}
+#marketplace-page > .back-btn {
+  left: max(18px, env(safe-area-inset-left), calc((100% - 1100px) / 2 + 18px));
+}
+.market-shell { background: #222521; color: #fff7df; border: 3px solid #524b3c; box-shadow: 6px 6px #171814; }
+.market-banner {
+  display: flex; align-items: end; min-height: clamp(150px, 25vw, 280px);
+  padding: clamp(16px, 3vw, 32px);
+  background: linear-gradient(0deg,#141912c9,transparent 55%), url('../../images/market/night-market.png') center / cover;
+  image-rendering: pixelated;
+}
+.market-banner h1 { font: clamp(34px, 7vw, 66px)/1 'MinecraftTen', monospace; text-shadow: 4px 4px #241c16; }
+.market-nav { display: flex; flex-wrap: wrap; background: #30322b; border-block: 2px solid #141712; }
+.market-nav button { display: flex; flex: 1 1 155px; align-items: center; justify-content: center; gap: 9px; padding: 14px 8px; background: #373931; border: 1px solid #585b4f; color: #f1ecd8; }
+.market-nav button img { flex-shrink: 0; }
+.market-nav button span {
+  line-height: 1.25;
+  text-align: center;
+}
+
+/* Minecraftia's visible glyphs sit above the center of their line box. */
+#menu .market-launch .mc-btn-label,
+.market-nav button span {
+  transform: translateY(0.32em);
+}
+.market-nav button[aria-pressed=true] { background: #394a36; box-shadow: inset 0 -4px #aad982; color: #e4ffcc; }
+.market-stall { padding: clamp(20px, 4vw, 44px); }
+.market-stall h2 { font: clamp(26px,4vw,40px)/1.2 'MinecraftTen', monospace; }
+.market-stall p { max-width: 64ch; font-size: clamp(12px,1.6vw,16px); line-height: 1.85; margin: 12px 0 22px; color: #e2dfd3; }
+.market-secondary { display: inline-block; margin: 12px; color: #daefb4; font-size: 12px; }
+#market-challenge:not(:empty) { border-left: 4px solid #b895ed; padding: 10px 16px; background: #312e38; }
+#market-challenge:empty { margin: 0; }
+
+.market-project-card {
+  margin-bottom: 24px;
+  background: #2d342c;
+  border: 2px solid #64745a;
+  box-shadow: 4px 4px #151a14;
+}
+
+.market-project-open, .market-project-header {
+  display: flex;
+  align-items: center;
+  gap: clamp(12px, 3vw, 26px);
+}
+
+.market-project-open {
+  width: 100%;
+  padding: clamp(12px, 3vw, 26px);
+  border: 0;
+  color: inherit;
+  background: transparent;
+  text-align: left;
+}
+
+.market-project-open:hover { background: #374534; }
+.market-project-open:focus-visible { outline: 2px solid #c6e8a6; outline-offset: -4px; }
+.market-project-logo {
+  width: clamp(54px, 13vw, 128px);
+  aspect-ratio: 1;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.market-project-summary { display: grid; gap: 8px; font-size: clamp(12px, 1.5vw, 15px); line-height: 1.6; }
+.market-project-summary strong, .market-project-header h1 {
+  font: clamp(28px, 5vw, 54px)/1.1 'MinecraftTen', monospace;
+}
+.market-author, .market-project-action { color: #c6e8a6; font-size: 12px; }
+.market-project-links { display: flex; flex-wrap: wrap; gap: 10px; }
+.market-project-card .market-project-links { padding: 0 clamp(12px, 3vw, 26px) 20px; }
+#spawn-page .market-project-links { margin-bottom: 28px; }
+.market-command {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 0 0 20px;
+  padding: 14px 16px;
+  background: #151a15;
+  color: #d4f4ba;
+  border-left: 4px solid #9cc479;
+}
+.market-command pre {
+  min-width: 0;
+  overflow-x: auto;
+  font-size: clamp(15px, 1.6vw, 18px);
+}
+.market-command code { font-size: inherit; }
+.market-command button { flex-shrink: 0; }
+#spawn-page p code {
+  font: inherit;
+  vertical-align: baseline;
+  color: #d4f4ba;
+  white-space: nowrap;
+}
+#spawn-copy-status:empty { display: none; }
+.spawn-copy-check {
+  margin-inline-start: 6px;
+  color: #aada85;
+  font: 0.9em system-ui, sans-serif;
+  vertical-align: 0.65em;
 }
