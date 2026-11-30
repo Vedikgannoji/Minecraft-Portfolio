@@ -1,4 +1,6 @@
-const pages = ['about-page', 'projects-page', 'experiences-page', 'marketplace-page', 'spawn-page', 'music-page'];
+const marketProjects = ['spawn', 'breakpoint'];
+const pages = ['about-page', 'projects-page', 'experiences-page', 'marketplace-page',
+  ...marketProjects.map(project => project + '-page'), 'music-page'];
 
 const tune = document.getElementById('tune');
 const aboutMiniAlbumAudio = document.getElementById('aboutMiniAlbumAudio');
@@ -614,20 +616,22 @@ window.addEventListener('pointercancel', event => {
 });
 
 function showPage(pageId) {
-  const returningFromSpawn = document.getElementById('spawn-page').classList.contains('active');
+  const previousProject = marketProjects.find(project =>
+    document.getElementById(project + '-page').classList.contains('active'));
   if (pageId !== 'about-page') resetAboutRecord();
   document.getElementById('home-screen').classList.add('hidden');
   pages.forEach(id => document.getElementById(id).classList.remove('active'));
   document.getElementById(pageId).classList.add('active');
 
   if (pageId === 'marketplace-page') {
-    if (returningFromSpawn) {
-      document.getElementById('spawn-listing').focus();
+    if (previousProject) {
+      document.getElementById(previousProject + '-listing').focus();
       return;
     }
     document.getElementById('market-title').focus({ preventScroll: true });
   }
-  if (pageId === 'spawn-page') document.getElementById('spawn-title').focus({ preventScroll: true });
+  const project = marketProjects.find(name => pageId === name + '-page');
+  if (project) document.getElementById(project + '-title').focus({ preventScroll: true });
   if (pageId === 'about-page') {
     resetAboutInteraction();
     nextPages.focus({ preventScroll: true });

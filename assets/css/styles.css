@@ -4071,8 +4071,9 @@ img, video, canvas, svg {
 #experiences-page,
 #marketplace-page,
 #spawn-page,
-html:has(:is(#marketplace-page, #spawn-page).active),
-body:has(:is(#marketplace-page, #spawn-page).active),
+#breakpoint-page,
+html:has(:is(#marketplace-page, #spawn-page, #breakpoint-page).active),
+body:has(:is(#marketplace-page, #spawn-page, #breakpoint-page).active),
 html:has(#projects-page.active),
 html:has(#experiences-page.active),
 body:has(#projects-page.active),
@@ -4085,8 +4086,9 @@ body:has(#experiences-page.active) {
 #experiences-page::-webkit-scrollbar,
 #marketplace-page::-webkit-scrollbar,
 #spawn-page::-webkit-scrollbar,
-html:has(:is(#marketplace-page, #spawn-page).active)::-webkit-scrollbar,
-body:has(:is(#marketplace-page, #spawn-page).active)::-webkit-scrollbar,
+#breakpoint-page::-webkit-scrollbar,
+html:has(:is(#marketplace-page, #spawn-page, #breakpoint-page).active)::-webkit-scrollbar,
+body:has(:is(#marketplace-page, #spawn-page, #breakpoint-page).active)::-webkit-scrollbar,
 html:has(#projects-page.active)::-webkit-scrollbar,
 html:has(#experiences-page.active)::-webkit-scrollbar,
 body:has(#projects-page.active)::-webkit-scrollbar,
@@ -4111,7 +4113,7 @@ body:has(#experiences-page.active)::-webkit-scrollbar {
 }
 #menu .market-launch:hover { outline: 2px solid #ffe4a0; outline-offset: -4px; }
 .market-launch img, .market-nav img { width: 32px; height: auto; image-rendering: pixelated; }
-#marketplace-page, #spawn-page { width: min(1100px, 100%); margin-inline: auto; }
+#marketplace-page, #spawn-page, #breakpoint-page { width: min(1100px, 100%); margin-inline: auto; }
 #marketplace-page { width: 100%; }
 #marketplace-page .market-shell {
   max-width: calc(1100px - 2 * clamp(18px, 2.4vw, 44px));
@@ -4187,7 +4189,34 @@ body:has(#experiences-page.active)::-webkit-scrollbar {
 .market-author, .market-project-action { color: #c6e8a6; font-size: 12px; }
 .market-project-links { display: flex; flex-wrap: wrap; gap: 10px; }
 .market-project-card .market-project-links { padding: 0 clamp(12px, 3vw, 26px) 20px; }
-#spawn-page .market-project-links { margin-bottom: 28px; }
+:is(#spawn-page, #breakpoint-page) .market-project-links { margin-bottom: 28px; }
+.market-project-fallback { padding: clamp(8px, 2vw, 24px); image-rendering: pixelated; }
+.market-feature-list {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 16px;
+}
+.market-feature-list > div {
+  grid-column: span 2;
+  padding: clamp(14px, 2vw, 22px);
+  background: #2d342c;
+  border: 1px solid #64745a;
+  border-top: 3px solid #9cc479;
+}
+.market-feature-list > div:nth-child(n + 4) { grid-column: span 3; }
+.market-feature-list dt { color: #c6e8a6; margin-bottom: 8px; }
+.market-feature-list dd { margin: 0; color: #e2dfd3; font-size: 13px; line-height: 1.6; }
+
+@media (max-width: 700px) {
+  .market-feature-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .market-feature-list > div:nth-child(n) { grid-column: span 1; }
+  .market-feature-list > div:last-child { grid-column: 1 / -1; }
+}
+
+@media (max-width: 420px) {
+  .market-feature-list { grid-template-columns: minmax(0, 1fr); }
+}
 .market-command {
   display: flex;
   align-items: center;
